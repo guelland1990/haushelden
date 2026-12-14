@@ -1,0 +1,13 @@
+services:
+  db:
+    image: mariadb:11
+    container_name: haushelden-db
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: haushelden
+    ports:
+      - "3307:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+volumes:
+  db-data:

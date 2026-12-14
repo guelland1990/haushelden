@@ -1,0 +1,9 @@
+node_modules/
+.env
+dist/
+.expo/
+*.log
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
