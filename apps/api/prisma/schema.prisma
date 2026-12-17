@@ -18,6 +18,8 @@ model Household {
   inviteCode String   @unique @map("invite_code")
   createdAt  DateTime @default(now()) @map("created_at")
   members    Member[]
+  tasks        Task[]
+  pointEntries PointEntry[]
 
   @@map("households")
 }
@@ -48,7 +50,56 @@ model Member {
   createdAt   DateTime   @default(now()) @map("created_at")
   household   Household  @relation(fields: [householdId], references: [id], onDelete: Cascade)
   user        User?      @relation(fields: [userId], references: [id])
+  assignedTasks Task[]       @relation("AssignedTasks")
+  approvedTasks Task[]       @relation("ApprovedTasks")
+  pointEntries  PointEntry[]
 
   @@index([householdId])
   @@map("members")
+}
+
+enum TaskStatus {
+  OPEN
+  CLAIMED
+  DONE
+  APPROVED
+}
+
+model Task {
+  id               Int        @id @default(autoincrement())
+  householdId      Int        @map("household_id")
+  title            String
+  points           Int
+  status           TaskStatus @default(OPEN)
+  assignedMemberId Int?       @map("assigned_member_id")
+  doneAt           DateTime?  @map("done_at")
+  approvedById     Int?       @map("approved_by_id")
+  approvedAt       DateTime?  @map("approved_at")
+  createdAt        DateTime   @default(now()) @map("created_at")
+  updatedAt        DateTime   @updatedAt @map("updated_at")
+
+  household      Household    @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  assignedMember Member?      @relation("AssignedTasks", fields: [assignedMemberId], references: [id])
+  approvedBy     Member?      @relation("ApprovedTasks", fields: [approvedById], references: [id])
+  pointEntries   PointEntry[]
+
+  @@index([householdId, status])
+  @@map("tasks")
+}
+
+model PointEntry {
+  id          Int      @id @default(autoincrement())
+  householdId Int      @map("household_id")
+  memberId    Int      @map("member_id")
+  taskId      Int?     @map("task_id")
+  points      Int
+  month       String   @db.Char(7)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  household Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  member    Member    @relation(fields: [memberId], references: [id])
+  task      Task?     @relation(fields: [taskId], references: [id])
+
+  @@index([householdId, month])
+  @@map("point_entries")
 }
