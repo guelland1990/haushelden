@@ -8,3 +8,12 @@ export type Task = {
   doneAt: string | null;
   assignedMember: { id: number; name: string; avatar: string | null } | null;
 };
+
+export type MemberRole = "PARENT" | "CHILD";
+
+export type Member = {
+  id: number;
+  name: string;
+  avatar: string | null;
+  role: MemberRole;
+};

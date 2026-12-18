@@ -15,6 +15,10 @@ export default function RootLayout() {
             name="neue-aufgabe"
             options={{ presentation: "modal", headerShown: true, title: "Neue Aufgabe" }}
           />
+          <Stack.Screen
+            name="neues-kind"
+            options={{ presentation: "modal", headerShown: true, title: "Kind hinzufügen" }}
+          />
         </Stack>
       </AuthProvider>
     </QueryClientProvider>
